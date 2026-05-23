@@ -3,6 +3,7 @@ package com.example.banking_app.controller;
 
 import com.example.banking_app.dto.AccountDto;
 import com.example.banking_app.dto.DepositDto;
+import com.example.banking_app.dto.WithdrawDto;
 import com.example.banking_app.service.AccountService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -39,8 +40,8 @@ public class AccountController {
     }
 
     @PutMapping("/withdraw/{id}")
-    public ResponseEntity<AccountDto> withdraw(@PathVariable Long id, @RequestBody DepositDto depositDto){
-        AccountDto accountDto = accountService.withdraw(id, depositDto.getAmount());
+    public ResponseEntity<AccountDto> withdraw(@PathVariable Long id, @RequestBody WithdrawDto withdrawDto){
+        AccountDto accountDto = accountService.withdraw(id, withdrawDto.getAmount());
         return ResponseEntity.ok(accountDto);
     }
 
