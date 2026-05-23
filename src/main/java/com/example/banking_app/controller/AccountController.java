@@ -24,8 +24,8 @@ public class AccountController {
 
     @PostMapping("/createAccount")
     public ResponseEntity<AccountDto> createAccount(@RequestBody AccountDto accountDto){
-        AccountDto savedaccount=accountService.createAccount(accountDto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedaccount);
+        AccountDto savedAccount=accountService.createAccount(accountDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedAccount);
     }
 
     @GetMapping("/getAccountById/{id}")
