@@ -3,6 +3,7 @@ package com.example.banking_app.controller;
 
 import com.example.banking_app.dto.AccountDto;
 import com.example.banking_app.dto.DepositDto;
+import com.example.banking_app.dto.TransferFundDto;
 import com.example.banking_app.dto.WithdrawDto;
 import com.example.banking_app.service.AccountService;
 import org.springframework.http.HttpStatus;
@@ -59,5 +60,11 @@ public class AccountController {
         accountService.deleteAccount(id);
 
         return ResponseEntity.ok("Account deleted successfully");
+    }
+
+    @PutMapping("/transferFunds")
+    public ResponseEntity<String> transferFund(@RequestBody TransferFundDto transferFundDto){
+        accountService.transferFund(transferFundDto);
+        return ResponseEntity.ok("Funds Transferred Successfully");
     }
 }

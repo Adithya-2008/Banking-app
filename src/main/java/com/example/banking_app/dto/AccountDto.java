@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Data
-public class AccountDto {
+public class    AccountDto {
     private Long id;
     private String accountHolderName;
     private double balance;

@@ -1,6 +1,7 @@
 package com.example.banking_app.service;
 
 import com.example.banking_app.dto.AccountDto;
+import com.example.banking_app.dto.TransferFundDto;
 import com.example.banking_app.entity.Account;
 
 import java.util.List;
@@ -18,4 +19,6 @@ public interface AccountService {
     List<AccountDto> getAllAccounts();
 
     void deleteAccount(Long id);
+
+    void transferFund(TransferFundDto transferFundDto);
 }
