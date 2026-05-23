@@ -1,10 +1,7 @@
 package com.example.banking_app.controller;
 
 
-import com.example.banking_app.dto.AccountDto;
-import com.example.banking_app.dto.DepositDto;
-import com.example.banking_app.dto.TransferFundDto;
-import com.example.banking_app.dto.WithdrawDto;
+import com.example.banking_app.dto.*;
 import com.example.banking_app.service.AccountService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -66,5 +63,12 @@ public class AccountController {
     public ResponseEntity<String> transferFund(@RequestBody TransferFundDto transferFundDto){
         accountService.transferFund(transferFundDto);
         return ResponseEntity.ok("Funds Transferred Successfully");
+    }
+
+    @GetMapping("/getAccountTransaction/{id}")
+    public ResponseEntity<List<TransactionDto>>getAccountTransaction(@PathVariable Long id){
+        List<TransactionDto> transactions=accountService.getAccountTransaction(id);
+
+        return ResponseEntity.ok(transactions);
     }
 }
