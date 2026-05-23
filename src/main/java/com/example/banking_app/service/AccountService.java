@@ -2,7 +2,6 @@ package com.example.banking_app.service;
 
 import com.example.banking_app.dto.AccountDto;
 import com.example.banking_app.dto.TransferFundDto;
-import com.example.banking_app.entity.Account;
 
 import java.util.List;
 
